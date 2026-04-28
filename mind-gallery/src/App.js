@@ -1,6 +1,8 @@
 import logo from './logo.svg';
 import { useState } from "react";
-import ToDoList from "./ToDoList/ToDoList"
+import Calendar from "react-calendar";
+import 'react-calendar/dist/Calendar.css';
+import ToDoList from "./ToDoList/ToDoList";
 import './App.css';
 
 function App() {
@@ -9,6 +11,7 @@ function App() {
   return (
     <div>
       <ToDoList />
+      <Calendar />
     </div>
   );
 }
