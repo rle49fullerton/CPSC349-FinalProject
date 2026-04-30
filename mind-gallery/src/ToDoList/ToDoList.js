@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function ToDoList() {
+export default function ToDoList({ updateToDoList }) {
   const [input, setInput] = useState("");
   const [taskList, setTaskList] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
@@ -19,6 +19,7 @@ export default function ToDoList() {
       setTaskList([...taskList, input]);
     }
     setInput("");
+    updateToDoList(taskList);
   }
 
   const handleEdit = (index) => {
@@ -30,6 +31,7 @@ export default function ToDoList() {
     const updatedTaskList = [...taskList];
     updatedTaskList.splice(index, 1);
     setTaskList(updatedTaskList);
+    updateToDoList(taskList);
   }
 
   return (
@@ -37,8 +39,8 @@ export default function ToDoList() {
       <input type="text" onChange={handleOnChange} value={input} />
       <button onClick={handleOnClick}>Submit</button>
       {taskList.map((task, index) => (
-        <div>
-          <p className="todo-list-item" key={index}>{task}</p>
+        <div key={index}>
+          <p className="todo-list-item">{task}</p>
           <button onClick={() => handleEdit(index)}>Edit</button>
           <button onClick={() => handleDelete(index)}>Delete</button>
         </div>
