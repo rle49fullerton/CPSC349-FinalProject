@@ -13,18 +13,39 @@ function isSameDay(a, b) {
 
 function App() {
   const [value, setValue] = useState(new Date());
+  const [eventName, setEventName] = useState("");
   const [datesWithEvents, setDatesWithEvents] = useState([]);
   const [toDoLists, setToDoLists] = useState([]);
 
+
+  // Functions for Calendar Component
   function onChange(nextValue) {
     setValue(nextValue);
-    setDatesWithEvents([...datesWithEvents, nextValue]);
+  }
+
+  const handleAddEvent = () => {
+    if (!datesWithEvents.some(dDate => isSameDay(dDate.date, value))) {
+      setDatesWithEvents([...datesWithEvents, { date: value, eventList: [eventName] }]);
+    } else {
+      const updatedDatesWithEvents = [...datesWithEvents];
+      const dateIndex = updatedDatesWithEvents.findIndex(dDate => isSameDay(dDate.date, value));
+      updatedDatesWithEvents[dateIndex].eventList.push(eventName);
+      setDatesWithEvents(updatedDatesWithEvents);
+    }
+    setEventName("");
   }
 
   const tileContent = useCallback(({ date, view }) => {
     if (view === 'month') {
-      if (datesWithEvents.find(dDate => isSameDay(dDate, date))) {
-        return <p>Event</p>
+      const dateFound = datesWithEvents.find(dDate => isSameDay(dDate.date, date));
+      if (dateFound) {
+        return (
+          <div>
+            {dateFound.eventList.map((event, index) => (
+              <p key={index}>{event}</p>
+            ))}
+          </div>
+        );
       }
     }
   }, [datesWithEvents]);
@@ -54,6 +75,13 @@ function App() {
         onChange={onChange}
         tileContent={tileContent}
       />
+      <input
+        type="text"
+        placeholder="Event Name"
+        value={eventName}
+        onChange={(e) => setEventName(e.target.value)}
+      />
+      <button onClick={handleAddEvent}>Add Event to {value.toLocaleDateString()}</button>
       <button onClick={handleCreateToDoList}>
         Create ToDo List
       </button>
