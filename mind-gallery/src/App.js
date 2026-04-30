@@ -29,6 +29,8 @@ function App() {
     }
   }, [datesWithEvents]);
 
+
+  // Functions for ToDoList Component
   const handleCreateToDoList = () => {
     setToDoLists([...toDoLists, { date: value, toDoList: [] }]);
   }
@@ -47,7 +49,7 @@ function App() {
 
   return (
     <div>
-      <Calendar 
+      <Calendar
         value={value}
         onChange={onChange}
         tileContent={tileContent}
@@ -57,10 +59,11 @@ function App() {
       </button>
       {toDoLists.map((item, index) => (
         <div key={index}>
-          <p>ToDo List</p>
+          <p>ToDo List - {item.date.toLocaleDateString()}</p>
           <button onClick={() => handleDeleteToDoList(index)}>Delete ToDo List</button>
-          <ToDoList 
-            updateToDoList={(newToDoList) => handleUpdateToDoList(index, newToDoList)}
+          <ToDoList
+            toDoListData={item.toDoList}
+            onUpdateList={(newList) => handleUpdateToDoList(index, newList)}
           />
         </div>
       ))}

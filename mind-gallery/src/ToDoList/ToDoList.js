@@ -1,8 +1,8 @@
 import { useState } from "react";
+import './ToDoList.css';
 
-export default function ToDoList({ updateToDoList }) {
+export default function ToDoList({ toDoListData = [], onUpdateList }) {
   const [input, setInput] = useState("");
-  const [taskList, setTaskList] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
 
   const handleOnChange = (event) => {
@@ -10,35 +10,34 @@ export default function ToDoList({ updateToDoList }) {
   }
 
   const handleOnClick = () => {
+    let updatedTaskList = [...toDoListData];
+
     if (editIndex !== null) {
-      const updatedTaskList = [...taskList];
       updatedTaskList[editIndex] = input;
-      setTaskList(updatedTaskList);
       setEditIndex(null);
     } else {
-      setTaskList([...taskList, input]);
+      updatedTaskList = [...toDoListData, input];
     }
+
+    onUpdateList(updatedTaskList);
     setInput("");
-    updateToDoList(taskList);
   }
 
   const handleEdit = (index) => {
     setEditIndex(index);
-    setInput(taskList[index]);
+    setInput(toDoListData[index]);
   }
 
   const handleDelete = (index) => {
-    const updatedTaskList = [...taskList];
-    updatedTaskList.splice(index, 1);
-    setTaskList(updatedTaskList);
-    updateToDoList(taskList);
+    const updatedTaskList = toDoListData.filter((_, i) => i !== index);
+    onUpdateList(updatedTaskList);
   }
 
   return (
     <div className="todo-list">
       <input type="text" onChange={handleOnChange} value={input} />
       <button onClick={handleOnClick}>Submit</button>
-      {taskList.map((task, index) => (
+      {toDoListData.map((task, index) => (
         <div key={index}>
           <p className="todo-list-item">{task}</p>
           <button onClick={() => handleEdit(index)}>Edit</button>
