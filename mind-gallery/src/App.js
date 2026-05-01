@@ -5,6 +5,7 @@ import { differenceInCalendarDays } from 'date-fns';
 import ToDoList from "./ToDoList/ToDoList";
 import './App.css';
 import EventList from './EventList/EventList';
+import GoalTracker from "./GoalTracker/GoalTracker";
 
 
 function isSameDay(a, b) {
@@ -16,6 +17,8 @@ function App() {
   const [toDoLists, setToDoLists] = useState([]);
   const [eventName, setEventName] = useState("");
   const [datesWithEvents, setDatesWithEvents] = useState([]);
+  const [goalInput, setGoalInput] = useState("");
+  const [goalTrackers, setGoalTrackers] = useState([]);
 
 
   // Functions for Calendar Component
@@ -80,35 +83,68 @@ function App() {
     setToDoLists(updatedToDoLists);
   }
 
+  // Functions for GoalTracker Component
+  const handleAddGoal = () => {
+    setGoalTrackers([...goalTrackers, { goal: goalInput, countDownDate: value }]);
+    setGoalInput("");
+  }
+
+  const handleDeleteGoal = (index) => {
+    const updatedGoalTrackers = [...goalTrackers];
+    updatedGoalTrackers.splice(index, 1);
+    setGoalTrackers(updatedGoalTrackers);
+  }
+
   return (
     <div>
-      <Calendar
-        value={value}
-        onChange={onChange}
-        tileContent={tileContent}
-      />
-      <input
-        type="text"
-        placeholder="Event Name"
-        value={eventName}
-        onChange={(e) => setEventName(e.target.value)}
-      />
-      <button onClick={handleAddEvent}>Add Event to {value.toLocaleDateString()}</button>
-      <button onClick={handleClearEvents}>Clear Events for {value.toLocaleDateString()}</button>
-
-      <button onClick={handleCreateToDoList}>
-        Create ToDo List
-      </button>
-      {toDoLists.map((item, index) => (
-        <div key={index}>
-          <p>ToDo List - {item.date.toLocaleDateString()}</p>
-          <button onClick={() => handleDeleteToDoList(index)}>Delete ToDo List</button>
-          <ToDoList
-            toDoListData={item.toDoList}
-            onUpdateList={(newList) => handleUpdateToDoList(index, newList)}
-          />
-        </div>
-      ))}
+      <div className="calendar-container">
+        <Calendar
+          value={value}
+          onChange={onChange}
+          tileContent={tileContent}
+        />
+        <input
+          type="text"
+          placeholder="Event Name"
+          value={eventName}
+          onChange={(e) => setEventName(e.target.value)}
+        />
+        <button onClick={handleAddEvent}>Add Event to {value.toLocaleDateString()}</button>
+        <button onClick={handleClearEvents}>Clear Events for {value.toLocaleDateString()}</button>
+      </div>
+      <div className="todo-container">
+        <button onClick={handleCreateToDoList}>
+          Create ToDo List
+        </button>
+        {toDoLists.map((item, index) => (
+          <div key={index}>
+            <p>ToDo List - {item.date.toLocaleDateString()}</p>
+            <button onClick={() => handleDeleteToDoList(index)}>Delete ToDo List</button>
+            <ToDoList
+              toDoListData={item.toDoList}
+              onUpdateList={(newList) => handleUpdateToDoList(index, newList)}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="goal-container">
+        <input 
+          type="text" 
+          placeholder="Enter a goal..." 
+          value={goalInput} 
+          onChange={(e) => setGoalInput(e.target.value)}     
+        />
+        <button onClick={handleAddGoal}>Add Goal</button>
+        {goalTrackers.map((tracker, index) => (
+          <div key={index}>
+            <GoalTracker 
+              goal={tracker.goal} 
+              countDownDate={tracker.countDownDate} 
+            />
+            <button onClick={() => handleDeleteGoal(index)}>Delete Goal</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
