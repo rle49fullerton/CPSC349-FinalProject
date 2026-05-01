@@ -40,10 +40,13 @@ function App() {
   }
 
   const handleClearEvents = () => {
-    const updatedDatesWithEvents = [...datesWithEvents];
-    const dateIndex = updatedDatesWithEvents.findIndex(dDate => isSameDay(dDate.date, value));
-    updatedDatesWithEvents[dateIndex].eventList = [];
-    setDatesWithEvents(updatedDatesWithEvents);
+    if (datesWithEvents.some(dDate => isSameDay(dDate.date, value))) {
+      const updatedDatesWithEvents = [...datesWithEvents];
+      const dateIndex = updatedDatesWithEvents.findIndex(dDate => isSameDay(dDate.date, value));
+      updatedDatesWithEvents[dateIndex].eventList = [];
+      setDatesWithEvents(updatedDatesWithEvents);
+    }
+    
   }
 
   const tileContent = useCallback(({ date, view }) => {
