@@ -13,10 +13,13 @@ export default function ToDoList({ toDoListData = [], onUpdateList }) {
     let updatedTaskList = [...toDoListData];
 
     if (editIndex !== null) {
-      updatedTaskList[editIndex] = input;
+      updatedTaskList[editIndex] = {
+        text: input,
+        completed: updatedTaskList[editIndex].completed
+      };
       setEditIndex(null);
     } else {
-      updatedTaskList = [...toDoListData, input];
+      updatedTaskList = [...toDoListData, {text: input, completed: false}];
     }
 
     onUpdateList(updatedTaskList);
@@ -33,15 +36,33 @@ export default function ToDoList({ toDoListData = [], onUpdateList }) {
     onUpdateList(updatedTaskList);
   }
 
+  const handleToggleStatus = (index) => {
+    const updatedTaskList = [...toDoListData];
+    updatedTaskList[index].completed = !updatedTaskList[index].completed;
+    onUpdateList(updatedTaskList);
+  }
+
   return (
     <div className="todo-list">
-      <input type="text" onChange={handleOnChange} value={input} />
+      <input 
+        type="text" 
+        onChange={handleOnChange} 
+        value={input} 
+      />
       <button onClick={handleOnClick}>Submit</button>
       {toDoListData.map((task, index) => (
         <div key={index}>
-          <p className="todo-list-item">{task}</p>
+          <p 
+            className="todo-list-item"
+            style={{ textDecoration: task.completed ? 'line-through' : 'none'}}  
+          >
+              {task.text}
+          </p>
           <button onClick={() => handleEdit(index)}>Edit</button>
           <button onClick={() => handleDelete(index)}>Delete</button>
+          <button onClick={() => handleToggleStatus(index)}>
+              {task.completed ? 'Undo' : 'Complete'}
+          </button>
         </div>
       ))}
     </div>
