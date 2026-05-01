@@ -49,7 +49,7 @@ function App() {
       updatedDatesWithEvents[dateIndex].eventList = [];
       setDatesWithEvents(updatedDatesWithEvents);
     }
-    
+
   }
 
   const tileContent = useCallback(({ date, view }) => {
@@ -96,7 +96,7 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="app-container">
       <div className="calendar-container">
         <Calendar
           value={value}
@@ -128,18 +128,18 @@ function App() {
         ))}
       </div>
       <div className="goal-container">
-        <input 
-          type="text" 
-          placeholder="Enter a goal..." 
-          value={goalInput} 
-          onChange={(e) => setGoalInput(e.target.value)}     
+        <input
+          type="text"
+          placeholder="Enter a goal..."
+          value={goalInput}
+          onChange={(e) => setGoalInput(e.target.value)}
         />
         <button onClick={handleAddGoal}>Add Goal</button>
         {goalTrackers.map((tracker, index) => (
           <div key={index}>
-            <GoalTracker 
-              goal={tracker.goal} 
-              countDownDate={tracker.countDownDate} 
+            <GoalTracker
+              goal={tracker.goal}
+              countDownDate={tracker.countDownDate}
             />
             <button onClick={() => handleDeleteGoal(index)}>Delete Goal</button>
           </div>
