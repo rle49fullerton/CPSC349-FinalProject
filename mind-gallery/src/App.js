@@ -5,6 +5,7 @@ import 'react-calendar/dist/Calendar.css';
 import { differenceInCalendarDays } from 'date-fns';
 import ToDoList from "./ToDoList/ToDoList";
 import './App.css';
+import EventList from './EventList/EventList';
 
 
 function isSameDay(a, b) {
@@ -13,20 +14,24 @@ function isSameDay(a, b) {
 
 function App() {
   const [value, setValue] = useState(new Date());
+  const [toDoLists, setToDoLists] = useState([]);
   const [eventName, setEventName] = useState("");
   const [datesWithEvents, setDatesWithEvents] = useState([]);
-  const [toDoLists, setToDoLists] = useState([]);
 
 
   // Functions for Calendar Component
   function onChange(nextValue) {
     setValue(nextValue);
+    console.log(nextValue);
   }
 
   const handleAddEvent = () => {
+    // Check if the date already has an entry in datesWithEvents.
+    // If not, create a new entry with the event name.
     if (!datesWithEvents.some(dDate => isSameDay(dDate.date, value))) {
       setDatesWithEvents([...datesWithEvents, { date: value, eventList: [eventName] }]);
     } else {
+      // The date already has an entry, and is added to the existing list
       const updatedDatesWithEvents = [...datesWithEvents];
       const dateIndex = updatedDatesWithEvents.findIndex(dDate => isSameDay(dDate.date, value));
       updatedDatesWithEvents[dateIndex].eventList.push(eventName);
@@ -35,15 +40,20 @@ function App() {
     setEventName("");
   }
 
+  const handleClearEvents = () => {
+    const updatedDatesWithEvents = [...datesWithEvents];
+    const dateIndex = updatedDatesWithEvents.findIndex(dDate => isSameDay(dDate.date, value));
+    updatedDatesWithEvents[dateIndex].eventList = [];
+    setDatesWithEvents(updatedDatesWithEvents);
+  }
+
   const tileContent = useCallback(({ date, view }) => {
     if (view === 'month') {
       const dateFound = datesWithEvents.find(dDate => isSameDay(dDate.date, date));
       if (dateFound) {
         return (
           <div>
-            {dateFound.eventList.map((event, index) => (
-              <p key={index}>{event}</p>
-            ))}
+            <EventList eventList={dateFound.eventList} />
           </div>
         );
       }
@@ -82,6 +92,8 @@ function App() {
         onChange={(e) => setEventName(e.target.value)}
       />
       <button onClick={handleAddEvent}>Add Event to {value.toLocaleDateString()}</button>
+      <button onClick={handleClearEvents}>Clear Events for {value.toLocaleDateString()}</button>
+
       <button onClick={handleCreateToDoList}>
         Create ToDo List
       </button>
