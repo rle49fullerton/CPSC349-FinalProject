@@ -28,7 +28,7 @@ export default function ToDoList({ toDoListData = [], onUpdateList }) {
 
   const handleEdit = (index) => {
     setEditIndex(index);
-    setInput(toDoListData[index]);
+    setInput(toDoListData[index].text);
   }
 
   const handleDelete = (index) => {
