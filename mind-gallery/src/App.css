@@ -1,12 +1,15 @@
 .app-container {
   display: flex;
+  height: 100%;
 }
 
 .right-half {
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 100%;
   width: 100%;
+  margin-left: 30%;
 }
 
 .calendar-container {
@@ -14,10 +17,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 50%;
+  width: 30%;
   height: 100vh;
   padding: 20px;
   background-color:beige;
+  position: fixed;
 }
 
 .event-input {
@@ -45,10 +49,10 @@
   align-items: center;
   width: 80%;
   max-width: 150em;
-  height: auto;
+  height: 100%;
   margin: 30px;
   padding: 10px;
-  border: 1px solid black;
+  border: none;
   border-radius: 15px;
   background-color: #bc8f8f;
 }
@@ -70,7 +74,9 @@
 }
 
 .todo-list-card {
-  height: 15em;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   max-width: 300px;
   border: 2px solid #FFE4E1;
   border-radius: 10px;
@@ -87,6 +93,7 @@
 
 .todo-lists-container {
   width: 100%;
+  height: auto;
   display: flex;
   flex-wrap:wrap;
   justify-content: center;

@@ -43,7 +43,7 @@ export default function ToDoList({ toDoListData = [], onUpdateList, onDeleteList
   }
 
   return (
-    <div>
+    <div className="todo-list-container">
       <input
         className="todo-input"
         type="text"
@@ -51,10 +51,12 @@ export default function ToDoList({ toDoListData = [], onUpdateList, onDeleteList
         value={input}
       />
       <button
+        className="todo-submit"
         onClick={handleOnClick}>
           Submit
       </button>
       <button
+        className="todo-delete"
         onClick={onDeleteList}>
           Delete
       </button>
@@ -66,9 +68,9 @@ export default function ToDoList({ toDoListData = [], onUpdateList, onDeleteList
           >
               {task.text}
           </p>
-          <button onClick={() => handleEdit(index)}>Edit</button>
-          <button onClick={() => handleDelete(index)}>Delete</button>
-          <button onClick={() => handleToggleStatus(index)}>
+          <button className="todo-item-button" onClick={() => handleEdit(index)}>Edit</button>
+          <button className="todo-item-button" onClick={() => handleDelete(index)}>Delete</button>
+          <button className="todo-item-button" onClick={() => handleToggleStatus(index)}>
               {task.completed ? 'Undo' : 'Complete'}
           </button>
         </div>

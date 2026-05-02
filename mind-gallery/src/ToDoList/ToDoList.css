@@ -1,0 +1,12 @@
+.todo-submit, .todo-delete, .todo-item-button {
+    background-color: #bc8f8f;
+    color: white;
+    border: none;
+    margin: 2px;
+}
+
+.todo-submit:hover, .todo-delete:hover, .todo-item-button:hover {
+    background-color: #FFE4E1;
+    color:black;
+    border-radius: 15px;
+}
