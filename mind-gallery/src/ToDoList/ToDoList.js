@@ -45,11 +45,16 @@ export default function ToDoList({ toDoListData = [], onUpdateList }) {
   return (
     <div className="todo-list">
       <input 
+        className="todo-input"
         type="text" 
         onChange={handleOnChange} 
         value={input} 
       />
-      <button onClick={handleOnClick}>Submit</button>
+      <button 
+        className="todo-button" 
+        onClick={handleOnClick}>
+          Submit
+      </button>
       {toDoListData.map((task, index) => (
         <div key={index}>
           <p 
