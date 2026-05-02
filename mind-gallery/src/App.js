@@ -110,13 +110,13 @@ function App() {
           value={eventName}
           onChange={(e) => setEventName(e.target.value)}
         />
-        <button 
+        <button
           className="event-button"
           onClick={handleAddEvent}>
           Add Event to {value.toLocaleDateString()}
         </button>
         <button
-          className="event-button" 
+          className="event-button"
           onClick={handleClearEvents}>
             Clear Events for {value.toLocaleDateString()}
         </button>
@@ -126,16 +126,18 @@ function App() {
           <button className="todo-button"onClick={handleCreateToDoList}>
             Create ToDo List
           </button>
-          {toDoLists.map((item, index) => (
-            <div key={index}>
-              <p>ToDo List - {item.date.toLocaleDateString()}</p>
-              <button onClick={() => handleDeleteToDoList(index)}>Delete ToDo List</button>
-              <ToDoList
-                toDoListData={item.toDoList}
-                onUpdateList={(newList) => handleUpdateToDoList(index, newList)}
-              />   
-            </div>
-          ))}
+          <div className="todo-lists-container">
+            {toDoLists.map((item, index) => (
+              <div className="todo-list-card" key={index}>
+                <p className="todo-list-title">ToDo List - {item.date.toLocaleDateString()}</p>
+                <ToDoList
+                  toDoListData={item.toDoList}
+                  onUpdateList={(newList) => handleUpdateToDoList(index, newList)}
+                  onDeleteList={() => handleDeleteToDoList(index)}
+                />
+              </div>
+            ))}
+          </div>
         </div>
         <div className="goal-container">
           <input

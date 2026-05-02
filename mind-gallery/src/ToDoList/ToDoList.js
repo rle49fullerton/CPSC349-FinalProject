@@ -1,7 +1,7 @@
 import { useState } from "react";
 import './ToDoList.css';
 
-export default function ToDoList({ toDoListData = [], onUpdateList }) {
+export default function ToDoList({ toDoListData = [], onUpdateList, onDeleteList }) {
   const [input, setInput] = useState("");
   const [editIndex, setEditIndex] = useState(null);
 
@@ -43,23 +43,26 @@ export default function ToDoList({ toDoListData = [], onUpdateList }) {
   }
 
   return (
-    <div className="todo-list">
-      <input 
+    <div>
+      <input
         className="todo-input"
-        type="text" 
-        onChange={handleOnChange} 
-        value={input} 
+        type="text"
+        onChange={handleOnChange}
+        value={input}
       />
-      <button 
-        className="todo-button" 
+      <button
         onClick={handleOnClick}>
           Submit
       </button>
+      <button
+        onClick={onDeleteList}>
+          Delete
+      </button>
       {toDoListData.map((task, index) => (
         <div key={index}>
-          <p 
+          <p
             className="todo-list-item"
-            style={{ textDecoration: task.completed ? 'line-through' : 'none'}}  
+            style={{ textDecoration: task.completed ? 'line-through' : 'none'}}
           >
               {task.text}
           </p>
