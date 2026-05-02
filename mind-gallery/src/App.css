@@ -100,3 +100,34 @@
   margin: 10px;
   overflow: auto;
 }
+
+.goal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 70%;
+}
+
+.goal-input, .goal-button {
+  display: flex;
+  width: auto;
+  height: auto;
+  margin: 0 10px;
+}
+
+.goal-user-interact {
+  display: flex;
+}
+
+.goal-button {
+  border: none;
+  padding: 10px 20px;
+  background-color: #DEB887;
+  color: white;
+  border-radius: 10px;
+}
+
+.goal-button:hover {
+  background-color: #A0522D;
+  color: white;}

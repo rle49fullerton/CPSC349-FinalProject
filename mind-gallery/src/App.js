@@ -140,20 +140,23 @@ function App() {
           </div>
         </div>
         <div className="goal-container">
-          <input
-            type="text"
-            placeholder="Enter a goal..."
-            value={goalInput}
-            onChange={(e) => setGoalInput(e.target.value)}
-          />
-          <button onClick={handleAddGoal}>Add Goal</button>
+          <div className="goal-user-interact">
+            <input
+              className="goal-input"
+              type="text"
+              placeholder="Enter a goal..."
+              value={goalInput}
+              onChange={(e) => setGoalInput(e.target.value)}
+            />
+            <button className="goal-button" onClick={handleAddGoal}>Add Goal</button>
+          </div>
           {goalTrackers.map((tracker, index) => (
             <div key={index}>
               <GoalTracker
                 goal={tracker.goal}
                 countDownDate={tracker.countDownDate}
+                onDeleteGoal={() => handleDeleteGoal(index)}
               />
-              <button onClick={() => handleDeleteGoal(index)}>Delete Goal</button>
             </div>
           ))}
         </div>

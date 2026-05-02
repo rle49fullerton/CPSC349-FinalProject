@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import './GoalTracker.css';
 
-function GoalTracker({ goal, countDownDate }) {
+function GoalTracker({ goal, countDownDate, onDeleteGoal }) {
     const [time, setTime] = useState(0);
     const [expired, setExpired] = useState(false);
 
@@ -24,12 +25,13 @@ function GoalTracker({ goal, countDownDate }) {
     }, [countDownDate]);
 
     return (
-        <div>
+        <div className="goal-tracker">
             {expired ? (
                 <p>{goal} has been reached!</p> 
             ) : (
                 <p>{goal}: {time.days}d {time.hours}h {time.minutes}m {time.seconds}s</p> 
             )}
+            <button className="goal-delete" onClick={onDeleteGoal}>Delete</button>
         </div>
     );
 }

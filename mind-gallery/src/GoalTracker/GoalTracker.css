@@ -1,1 +1,19 @@
+.goal-tracker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+}
 
+.goal-delete {
+    height: 1.5em;
+    margin-left: 30px;
+    background-color: #9ACD32;
+    border: none;
+    border-radius: 3px;
+}
+
+.goal-delete:hover {
+    background-color: white;
+    border: 1px solid blue;
+}
