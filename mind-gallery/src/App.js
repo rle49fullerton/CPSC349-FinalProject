@@ -85,7 +85,7 @@ function App() {
 
   // Functions for GoalTracker Component
   const handleAddGoal = () => {
-    setGoalTrackers([...goalTrackers, { goal: goalInput, countDownDate: value }]);
+    setGoalTrackers([...goalTrackers, { id: Date.now(), goal: goalInput, countDownDate: value }]);
     setGoalInput("");
   }
 
@@ -151,7 +151,7 @@ function App() {
             <button className="goal-button" onClick={handleAddGoal}>Add Goal</button>
           </div>
           {goalTrackers.map((tracker, index) => (
-            <div key={index}>
+            <div key={tracker.id}>
               <GoalTracker
                 goal={tracker.goal}
                 countDownDate={tracker.countDownDate}

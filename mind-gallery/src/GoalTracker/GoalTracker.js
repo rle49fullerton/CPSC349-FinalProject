@@ -10,15 +10,17 @@ function GoalTracker({ goal, countDownDate, onDeleteGoal }) {
             const now = new Date().getTime();
             const distance = countDownDate.getTime() - now;
             
+            if (distance < 0) {
+                clearInterval(interval);
+                setExpired(true);
+                return;
+            }
+            
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
             setTime({ days, hours, minutes, seconds });
-            if (distance < 0) {
-                clearInterval(interval);
-                setExpired(true);
-            }
         }, 1000);
 
         return () => clearInterval(interval);
